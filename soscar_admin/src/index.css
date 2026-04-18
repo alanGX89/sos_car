@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-gray-50 text-gray-900;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Scrollbar personalizado */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-100 rounded-full; }
+  ::-webkit-scrollbar-thumb { @apply bg-green-primary/40 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-green-primary/70; }
+
+  /* Badge de estado */
+  .status-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+  .status-pending    { @apply bg-amber-50 text-amber-700 border border-amber-200; }
+  .status-approved   { @apply bg-green-surface text-green-primary border border-green-light; }
+  .status-rejected   { @apply bg-red-50 text-red-700 border border-red-200; }
+  .status-active     { @apply bg-blue-50 text-blue-700 border border-blue-200; }
+  .status-completed  { @apply bg-gray-100 text-gray-600 border border-gray-200; }
+  .status-emergency  { @apply bg-red-100 text-red-800 border border-red-300 animate-pulse; }
+
+  /* Tarjeta base */
+  .card { @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6; }
+}

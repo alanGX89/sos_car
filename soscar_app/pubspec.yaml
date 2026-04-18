@@ -1,0 +1,61 @@
+name: soscar_app
+description: SOS Car - Auxilio mecánico en tiempo real
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Navegación
+  go_router: ^14.8.1
+
+  # State management
+  provider: ^6.1.2
+
+  # Almacenamiento local
+  shared_preferences: ^2.3.5
+
+  # UI / Íconos
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  font_awesome_flutter: ^10.7.0
+
+  # Imágenes
+  cached_network_image: ^3.4.1
+  image_picker: ^1.1.2
+
+  # Mapas y ubicación (OpenStreetMap — sin API key)
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  geolocator: ^13.0.2
+
+  # HTTP
+  http: ^1.2.2
+
+  # Utilidades
+  intl: ^0.20.2
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "assets/images/logo.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#1B5E20"
+  adaptive_icon_foreground: "assets/images/logo.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/

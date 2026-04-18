@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── CLIENTES ──────────────────────────────────────────────────────────────────
+model Client {
+  id           String   @id @default(uuid())
+  fullName     String   @map("full_name")
+  email        String   @unique
+  phone        String?
+  city         String?
+  address      String?
+  passwordHash String   @map("password_hash")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  requests ServiceRequest[]
+
+  @@map("clients")
+}
+
+// ── MECÁNICOS ─────────────────────────────────────────────────────────────────
+model Mechanic {
+  id                String   @id @default(uuid())
+  fullName          String   @map("full_name")
+  email             String   @unique
+  phone             String?
+  city              String?
+  address           String?
+  ciNumber          String   @unique @map("ci_number")
+  birthDate         String?  @map("birth_date")
+  gender            String?
+  zone              String?
+  workRadiusKm      Int?     @default(15) @map("work_radius_km")
+  experienceYears   String?  @map("experience_years")
+  bio               String?
+  hourlyRate        Float?   @map("hourly_rate")
+  availabilityDays  String?  @map("availability_days")
+  availabilityHours String?  @map("availability_hours")
+  hasCriminalRecord Boolean  @default(false) @map("has_criminal_record")
+  licenseNumber     String?  @map("license_number")   // Licencia de conducir / carnet de mecánico
+  rating            Float    @default(0.0)
+  totalServices     Int      @default(0) @map("total_services")
+  jobsCompleted     Int      @default(0) @map("jobs_completed")
+  isVerified        Boolean  @default(false) @map("is_verified")
+  isAvailable       Boolean  @default(true) @map("is_available")
+
+  // Fotos de documentos
+  profileImageUrl  String?  @map("profile_image_url")
+  facePhotoPath    String?  @map("face_photo_path")
+  idFrontPhotoPath String?  @map("id_front_photo_path")
+  idBackPhotoPath  String?  @map("id_back_photo_path")
+
+  // GPS en tiempo real
+  latitude          Float?
+  longitude         Float?
+  locationUpdatedAt DateTime? @map("location_updated_at")
+
+  // Verificación admin
+  verificationStatus String    @default("pending") @map("verification_status")
+  // pending | approved | rejected
+  rejectionReason    String?   @map("rejection_reason")
+  verifiedAt         DateTime? @map("verified_at")
+  verifiedById       String?   @map("verified_by_id")
+
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  specialties MechanicSpecialty[]
+  services    MechanicService[]
+  requests    ServiceRequest[]
+
+  @@map("mechanics")
+}
+
+// ── ESPECIALIDADES DEL MECÁNICO ───────────────────────────────────────────────
+model MechanicSpecialty {
+  mechanicId  String @map("mechanic_id")
+  specialtyId String @map("specialty_id")
+  // 'llantas' | 'bateria' | 'motor' | 'frenos' | 'carroceria'
+  // 'diagnostico' | 'remolque' | 'combustible' | 'electrico_automotriz'
+
+  mechanic Mechanic @relation(fields: [mechanicId], references: [id], onDelete: Cascade)
+
+  @@id([mechanicId, specialtyId])
+  @@map("mechanic_specialties")
+}
+
+// ── SERVICIOS CON PRECIOS ─────────────────────────────────────────────────────
+model MechanicService {
+  id               String   @id @default(uuid())
+  mechanicId       String   @map("mechanic_id")
+  serviceId        String   @map("service_id")
+  name             String
+  price            Float
+  marketMinPrice   Float?   @map("market_min_price")
+  marketMaxPrice   Float?   @map("market_max_price")
+  estimatedMinutes Int?     @map("estimated_minutes")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  mechanic Mechanic @relation(fields: [mechanicId], references: [id], onDelete: Cascade)
+
+  @@map("mechanic_services")
+}
+
+// ── SOLICITUDES DE AUXILIO ────────────────────────────────────────────────────
+model ServiceRequest {
+  id          String   @id @default(uuid())
+  clientId    String   @map("client_id")
+  mechanicId  String?  @map("mechanic_id")
+  serviceId   String?  @map("service_id")
+  description String?
+
+  // Ubicación del vehículo varado (del cliente)
+  address   String?
+  latitude  Float?
+  longitude Float?
+
+  // Info del vehículo
+  vehicleType   String? @map("vehicle_type")   // auto | moto | camion | furgoneta
+  licensePlate  String? @map("license_plate")  // placa del vehículo
+  vehicleBrand  String? @map("vehicle_brand")  // marca
+  vehicleModel  String? @map("vehicle_model")  // modelo
+  vehicleYear   String? @map("vehicle_year")   // año
+  problemType   String? @map("problem_type")   // llanta | bateria | motor | combustible | otro
+
+  status      String   @default("pending")
+  // pending | accepted | on_the_way | arrived | in_progress | completed | cancelled
+  agreedPrice Float?   @map("agreed_price")
+  isEmergency Boolean  @default(false) @map("is_emergency")
+
+  rating    Int?
+  review    String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  acceptedAt DateTime? @map("accepted_at")
+  arrivedAt  DateTime? @map("arrived_at")
+  completedAt DateTime? @map("completed_at")
+
+  client   Client    @relation(fields: [clientId], references: [id])
+  mechanic Mechanic? @relation(fields: [mechanicId], references: [id])
+
+  @@map("service_requests")
+}
+
+// ── ADMINISTRADORES ───────────────────────────────────────────────────────────
+model Admin {
+  id           String   @id @default(uuid())
+  name         String?
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String   @default("admin")
+  // superadmin | admin | moderator
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("admins")
+}

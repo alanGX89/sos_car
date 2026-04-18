@@ -1,0 +1,58 @@
+version: '3.9'
+
+services:
+  # ── Base de datos PostgreSQL ────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: soscar_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     soscar_user
+      POSTGRES_PASSWORD: soscar_pass
+      POSTGRES_DB:       soscar_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U soscar_user -d soscar_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── API Backend ────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./soscar_backend
+      dockerfile: Dockerfile
+    container_name: soscar_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql://soscar_user:soscar_pass@db:5432/soscar_db"
+      JWT_SECRET:   "sos_car_dev_secret_cambia_en_produccion"
+      JWT_EXPIRES_IN: "7d"
+      PORT:         "3001"
+      PUBLIC_URL:   "http://localhost:3001"
+    ports:
+      - "3001:3001"
+    volumes:
+      - uploads_data:/app/uploads
+
+  # ── Panel Admin React ──────────────────────────────────────────────────────
+  admin:
+    build:
+      context: ./soscar_admin
+      dockerfile: Dockerfile
+    container_name: soscar_admin
+    restart: unless-stopped
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  uploads_data:
