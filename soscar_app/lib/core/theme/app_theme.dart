@@ -73,7 +73,7 @@ class AppTheme {
         labelStyle: GoogleFonts.poppins(color: AppColors.darkGray, fontSize: 14),
         hintStyle: GoogleFonts.poppins(color: AppColors.midGray, fontSize: 14),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: AppColors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(

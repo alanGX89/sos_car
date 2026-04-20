@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/services/api_service.dart';
+import 'identity_verification_widget.dart';
 
 class MechanicRegisterScreen extends StatefulWidget {
   const MechanicRegisterScreen({super.key});
@@ -47,7 +48,7 @@ class _MechanicRegisterScreenState extends State<MechanicRegisterScreen> {
   Future<void> _submit() async {
     setState(() => _loading = true);
     try {
-      await _api.post('/auth/mechanic/register', {
+      await _api.registerMechanic({
         'full_name':   _nameCtrl.text.trim(),
         'email':       _emailCtrl.text.trim(),
         'phone':       _phoneCtrl.text.trim(),
@@ -111,14 +112,14 @@ class _MechanicRegisterScreenState extends State<MechanicRegisterScreen> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(6),
           child: LinearProgressIndicator(
-            value: (_step + 1) / 3,
+            value: (_step + 1) / 4,
             backgroundColor: AppColors.darkSlate,
             valueColor:
                 const AlwaysStoppedAnimation<Color>(AppColors.greenMedium),
           ),
         ),
       ),
-      body: [_step1(), _step2(), _step3()][_step],
+      body: [_step1(), _step2(), _step3(), _step4()][_step],
     );
   }
 
@@ -223,7 +224,7 @@ class _MechanicRegisterScreenState extends State<MechanicRegisterScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(sp.icon, style: const TextStyle(fontSize: 20)),
+                      Icon(sp.icon, size: 20, color: selected ? AppColors.white : AppColors.greenPrimary),
                       const SizedBox(width: 8),
                       Text(
                         sp.name,
@@ -293,13 +294,29 @@ class _MechanicRegisterScreenState extends State<MechanicRegisterScreen> {
           ),
           const SizedBox(height: 32),
           ElevatedButton(
-            onPressed: _loading ? null : _submit,
-            child: _loading
-                ? const SizedBox(height: 22, width: 22,
-                    child: CircularProgressIndicator(
-                        color: AppColors.white, strokeWidth: 2.5))
-                : const Text('Enviar solicitud'),
+            onPressed: () => setState(() => _step = 3),
+            child: const Text('Continuar a Verificación →'),
           ),
+        ],
+      ),
+    );
+  }
+
+  // ── Paso 4: Verificación de Identidad (ML Kit) ────────────────────────────
+  Widget _step4() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          IdentityVerificationWidget(onVerificationSuccess: _submit),
+          if (_loading)
+            const Padding(
+              padding: EdgeInsets.only(top: 20),
+              child: Center(
+                child: CircularProgressIndicator(color: AppColors.greenPrimary),
+              ),
+            ),
         ],
       ),
     );

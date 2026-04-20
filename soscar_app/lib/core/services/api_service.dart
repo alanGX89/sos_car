@@ -6,6 +6,10 @@ class ApiService {
   // ⚠️ Cambia esta URL al IP de tu servidor o dominio en producción
   static const String _baseUrl = 'http://10.0.2.2:3001/api';
 
+  // 🔥 MODO OFFLINE ESTÁTICO 🔥
+  // Si está en true, ignora el backend y usa datos de prueba.
+  static const bool useStaticMode = true;
+
   // ── Token ──────────────────────────────────────────────────────────────────
   Future<String?> getToken() async {
     final prefs = await SharedPreferences.getInstance();
@@ -56,26 +60,78 @@ class ApiService {
   }
 
   // ── Auth ───────────────────────────────────────────────────────────────────
-  Future<Map<String, dynamic>> loginClient(String email, String password) =>
-      post('/auth/client/login', {'email': email, 'password': password});
+  Future<Map<String, dynamic>> loginClient(String email, String password) async {
+    if (useStaticMode) {
+      await Future.delayed(const Duration(seconds: 1)); // Simular red
+      return {
+        'token': 'mock_client_token_123',
+        'user': {
+          'id': 'client_001',
+          'full_name': 'Cliente Santa Cruz',
+          'email': email,
+          'city': 'Santa Cruz'
+        }
+      };
+    }
+    return post('/auth/client/login', {'email': email, 'password': password});
+  }
 
-  Future<Map<String, dynamic>> loginMechanic(String email, String password) =>
-      post('/auth/mechanic/login', {'email': email, 'password': password});
+  Future<Map<String, dynamic>> registerMechanic(Map<String, dynamic> data) async {
+    if (useStaticMode) {
+      await Future.delayed(const Duration(seconds: 2));
+      return {
+        'message': 'Registro exitoso',
+        'mechanic_id': 'mech_mock_1'
+      };
+    }
+    return post('/auth/mechanic/register', data);
+  }
+
+  Future<Map<String, dynamic>> loginMechanic(String email, String password) async {
+    if (useStaticMode) {
+      await Future.delayed(const Duration(seconds: 1));
+      return {
+        'token': 'mock_mechanic_token_456',
+        'mechanic': {
+          'id': 'mech_001',
+          'full_name': 'Carlos Mecánico',
+          'email': email,
+          'verification_status': 'approved',
+          'is_verified': true,
+          'rating': 4.9,
+          'jobs_completed': 142
+        }
+      };
+    }
+    return post('/auth/mechanic/login', {'email': email, 'password': password});
+  }
 
   Future<Map<String, dynamic>> loginAdmin(String email, String password) =>
       post('/auth/admin/login', {'email': email, 'password': password});
 
   // ── Tracking ───────────────────────────────────────────────────────────────
   Future<void> sendLocation(double lat, double lng) async {
+    if (useStaticMode) return;
     try {
       await put('/tracking/location', {'latitude': lat, 'longitude': lng});
     } catch (_) {
-      // silencioso — la UI no debe romperse si falla un ping de ubicación
+      // silencioso
     }
   }
 
-  Future<Map<String, dynamic>> getMechanicLocation(String mechanicId) =>
-      get('/tracking/mechanic/$mechanicId');
+  Future<Map<String, dynamic>> getMechanicLocation(String mechanicId) async {
+    if (useStaticMode) {
+      await Future.delayed(const Duration(seconds: 1));
+      // Retornar coordenadas simuladas cerca de Santa Cruz (Ejemplo: Equipetrol)
+      return {
+        'data': {
+          'latitude': -17.7761,
+          'longitude': -63.2001,
+        }
+      };
+    }
+    return get('/tracking/mechanic/$mechanicId');
+  }
 
   // ── Solicitudes ────────────────────────────────────────────────────────────
   Future<Map<String, dynamic>> createRequest(Map<String, dynamic> data) =>
@@ -96,6 +152,15 @@ class ApiService {
 
   // ── Mecánicos ──────────────────────────────────────────────────────────────
   Future<dynamic> getMechanics({String? city, String? specialty}) async {
+    if (useStaticMode) {
+      await Future.delayed(const Duration(seconds: 1));
+      return {
+        'data': [
+          {'id': 'm1', 'full_name': 'Mario Chávez', 'city': 'Santa Cruz', 'rating': '4.8', 'jobs_completed': 120, 'is_available': true},
+          {'id': 'm2', 'full_name': 'Pedro Tapia', 'city': 'Santa Cruz', 'rating': '4.9', 'jobs_completed': 88, 'is_available': true},
+        ]
+      };
+    }
     final headers = await _authHeaders();
     final params = <String, String>{};
     if (city != null) params['city'] = city;

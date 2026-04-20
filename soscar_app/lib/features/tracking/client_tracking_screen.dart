@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import 'tracking_provider.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ClientTrackingScreen extends StatefulWidget {
   final String requestId;
@@ -86,13 +87,13 @@ class _ClientTrackingScreenState extends State<ClientTrackingScreen> {
               ),
               // Línea mecánico → cliente
               if (mechPos != null)
-                PolylineLayer(
+                PolylineLayer<Object>(
                   polylines: [
                     Polyline(
                       points: [mechPos, _myLocation],
                       strokeWidth: 3,
                       color: AppColors.greenPrimary.withOpacity(0.7),
-                      isDotted: true,
+                      pattern: const StrokePattern.dotted(),
                     ),
                   ],
                 ),
@@ -233,7 +234,7 @@ class _ClientTrackingScreenState extends State<ClientTrackingScreen> {
                             shape: BoxShape.circle,
                           ),
                           child: const Center(
-                              child: Text('🔧', style: TextStyle(fontSize: 24))),
+                              child: Icon(FontAwesomeIcons.wrench, size: 22, color: AppColors.greenDark)),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -338,7 +339,7 @@ class _MechanicMarker extends StatelessWidget {
         border: Border.all(color: AppColors.greenMedium, width: 2.5),
         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 6)],
       ),
-      child: const Center(child: Text('🔧', style: TextStyle(fontSize: 20))),
+      child: const Center(child: Icon(FontAwesomeIcons.wrench, color: AppColors.white, size: 20)),
     );
   }
 }

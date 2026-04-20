@@ -378,7 +378,7 @@ class _SpecialtiesSection extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(sp.icon, style: const TextStyle(fontSize: 16)),
+              Icon(sp.icon, size: 16, color: AppColors.greenDark),
               const SizedBox(width: 6),
               Text(sp.name,
                   style: const TextStyle(fontFamily: 'Poppins', fontSize: 12,

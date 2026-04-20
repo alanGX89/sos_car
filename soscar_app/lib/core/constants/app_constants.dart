@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 /// Constantes globales de SOS Car
 class AppConstants {
   AppConstants._();
@@ -10,67 +13,67 @@ class AppConstants {
     MechanicSpecialty(
       id: 'llantas',
       name: 'Llantas',
-      icon: '🛞',
+      icon: FontAwesomeIcons.carBurst,
       description: 'Cambio y reparación de neumáticos',
     ),
     MechanicSpecialty(
       id: 'bateria',
       name: 'Batería',
-      icon: '🔋',
+      icon: FontAwesomeIcons.carBattery,
       description: 'Arranque y reemplazo de batería',
     ),
     MechanicSpecialty(
       id: 'motor',
       name: 'Motor',
-      icon: '⚙️',
+      icon: FontAwesomeIcons.gear,
       description: 'Diagnóstico y reparación de motor',
     ),
     MechanicSpecialty(
       id: 'frenos',
       name: 'Frenos',
-      icon: '🛑',
+      icon: FontAwesomeIcons.circleExclamation,
       description: 'Pastillas, discos y sistema de frenos',
     ),
     MechanicSpecialty(
       id: 'carroceria',
       name: 'Carrocería',
-      icon: '🚗',
+      icon: FontAwesomeIcons.carOn,
       description: 'Golpes, pintura y chapa',
     ),
     MechanicSpecialty(
       id: 'diagnostico',
       name: 'Diagnóstico',
-      icon: '🔍',
+      icon: FontAwesomeIcons.magnifyingGlassChart,
       description: 'Scanner electrónico OBD',
     ),
     MechanicSpecialty(
       id: 'remolque',
       name: 'Remolque',
-      icon: '🚛',
+      icon: FontAwesomeIcons.truckFront,
       description: 'Servicio de grúa y remolque',
     ),
     MechanicSpecialty(
       id: 'combustible',
       name: 'Combustible',
-      icon: '⛽',
+      icon: FontAwesomeIcons.gasPump,
       description: 'Abastecimiento de emergencia',
     ),
     MechanicSpecialty(
       id: 'electrico_automotriz',
       name: 'Eléctrico',
-      icon: '⚡',
+      icon: FontAwesomeIcons.bolt,
       description: 'Sistema eléctrico del vehículo',
     ),
   ];
 
   // ── Tipos de problema ────────────────────────────────────────────────────
   static const List<ProblemType> problemTypes = [
-    ProblemType(id: 'llanta', label: 'Llanta pinchada', icon: '🛞'),
-    ProblemType(id: 'bateria', label: 'Batería descargada', icon: '🔋'),
-    ProblemType(id: 'motor', label: 'Falla de motor', icon: '⚙️'),
-    ProblemType(id: 'combustible', label: 'Sin combustible', icon: '⛽'),
-    ProblemType(id: 'frenos', label: 'Problema de frenos', icon: '🛑'),
-    ProblemType(id: 'otro', label: 'Otro problema', icon: '🔧'),
+    ProblemType(id: 'llanta', label: 'Llanta pinchada', icon: FontAwesomeIcons.carBurst),
+    ProblemType(id: 'bateria', label: 'Batería descargada', icon: FontAwesomeIcons.carBattery),
+    ProblemType(id: 'motor', label: 'Falla de motor', icon: FontAwesomeIcons.gear),
+    ProblemType(id: 'combustible', label: 'Sin combustible', icon: FontAwesomeIcons.gasPump),
+    ProblemType(id: 'frenos', label: 'Problema de frenos', icon: FontAwesomeIcons.circleExclamation),
+    ProblemType(id: 'otro', label: 'Otro problema', icon: FontAwesomeIcons.wrench),
   ];
 
   // ── Tipos de vehículo ────────────────────────────────────────────────────
@@ -80,7 +83,7 @@ class AppConstants {
 class MechanicSpecialty {
   final String id;
   final String name;
-  final String icon;
+  final IconData icon;
   final String description;
   const MechanicSpecialty({
     required this.id,
@@ -93,6 +96,6 @@ class MechanicSpecialty {
 class ProblemType {
   final String id;
   final String label;
-  final String icon;
+  final IconData icon;
   const ProblemType({required this.id, required this.label, required this.icon});
 }

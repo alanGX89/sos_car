@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import 'tracking_provider.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class MechanicTrackingScreen extends StatefulWidget {
   final String requestId;
@@ -80,13 +81,13 @@ class _MechanicTrackingScreenState extends State<MechanicTrackingScreen> {
                   ),
                 ],
               ),
-              PolylineLayer(
+              PolylineLayer<Object>(
                 polylines: [
                   Polyline(
                     points: [myPos, _clientLocation],
                     strokeWidth: 3,
                     color: AppColors.greenPrimary.withOpacity(0.6),
-                    isDotted: true,
+                    pattern: const StrokePattern.dotted(),
                   ),
                 ],
               ),
@@ -185,7 +186,7 @@ class _MechanicTrackingScreenState extends State<MechanicTrackingScreen> {
                           color: AppColors.emergency.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Text('🚗', style: TextStyle(fontSize: 24)),
+                        child: const Icon(FontAwesomeIcons.car, size: 22, color: AppColors.emergency),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -278,7 +279,7 @@ class _ClientMarker extends StatelessWidget {
         border: Border.all(color: AppColors.emergency, width: 2.5),
       ),
       child: const Center(
-          child: Text('🚗', style: TextStyle(fontSize: 22))),
+          child: Icon(FontAwesomeIcons.car, color: AppColors.emergency, size: 20)),
     );
   }
 }
@@ -295,7 +296,7 @@ class _MyMechanicMarker extends StatelessWidget {
             color: AppColors.greenPrimary.withOpacity(0.4), blurRadius: 8)],
       ),
       child: const Center(
-          child: Text('🔧', style: TextStyle(fontSize: 22))),
+          child: Icon(FontAwesomeIcons.wrench, color: AppColors.white, size: 20)),
     );
   }
 }

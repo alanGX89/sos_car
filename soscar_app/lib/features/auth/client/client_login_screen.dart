@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/routes/app_routes.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../shared/providers/auth_provider.dart';
 
 class ClientLoginScreen extends StatefulWidget {
@@ -63,7 +64,18 @@ class _ClientLoginScreenState extends State<ClientLoginScreen> {
                           color: AppColors.white),
                     ),
                     const SizedBox(height: 20),
-                    const Text('🚗', style: TextStyle(fontSize: 42)),
+                    Container(
+                      height: 54,
+                      width: 54,
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        image: DecorationImage(
+                          image: AssetImage(AppConstants.logoPath),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     const Text(
                       'Bienvenido',

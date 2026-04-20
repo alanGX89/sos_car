@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/routes/app_routes.dart';
+import '../../core/constants/app_constants.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
   const RoleSelectionScreen({super.key});
@@ -53,8 +55,11 @@ class RoleSelectionScreen extends StatelessWidget {
                         width: 1.5,
                       ),
                     ),
-                    child: const Center(
-                      child: Text('🔧', style: TextStyle(fontSize: 72)),
+                    child: ClipOval(
+                      child: Image.asset(
+                        AppConstants.logoPath,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -84,7 +89,7 @@ class RoleSelectionScreen extends StatelessWidget {
 
                 // Botón CLIENTE
                 _RoleCard(
-                  emoji: '🚗',
+                  icon: FontAwesomeIcons.car,
                   title: 'Soy Cliente',
                   subtitle: 'Necesito auxilio para mi vehículo',
                   color: AppColors.greenPrimary,
@@ -94,7 +99,7 @@ class RoleSelectionScreen extends StatelessWidget {
 
                 // Botón MECÁNICO
                 _RoleCard(
-                  emoji: '🔧',
+                  icon: FontAwesomeIcons.wrench,
                   title: 'Soy Mecánico',
                   subtitle: 'Ofrezco servicios de auxilio',
                   color: AppColors.darkSlate,
@@ -112,7 +117,7 @@ class RoleSelectionScreen extends StatelessWidget {
 }
 
 class _RoleCard extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String subtitle;
   final Color color;
@@ -120,7 +125,7 @@ class _RoleCard extends StatelessWidget {
   final VoidCallback onTap;
 
   const _RoleCard({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.subtitle,
     required this.color,
@@ -157,7 +162,7 @@ class _RoleCard extends StatelessWidget {
                 color: AppColors.white.withOpacity(0.15),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Center(child: Text(emoji, style: const TextStyle(fontSize: 28))),
+              child: Center(child: Icon(icon, color: AppColors.white, size: 28)),
             ),
             const SizedBox(width: 16),
             Expanded(

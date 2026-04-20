@@ -63,7 +63,6 @@ class _SplashScreenState extends State<SplashScreen>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Icono del engranaje / logo
                     Container(
                       width: 120,
                       height: 120,
@@ -74,9 +73,10 @@ class _SplashScreenState extends State<SplashScreen>
                           color: AppColors.greenMedium.withOpacity(0.4),
                           width: 2,
                         ),
-                      ),
-                      child: const Center(
-                        child: Text('🚗', style: TextStyle(fontSize: 60)),
+                        image: const DecorationImage(
+                          image: AssetImage('assets/images/logo.png'),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),

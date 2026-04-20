@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
@@ -280,12 +281,12 @@ class _ServicesGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      {'id': 'llantas',    'name': 'Llantas',    'icon': '🛞',  'color': const Color(0xFF1565C0)},
-      {'id': 'bateria',    'name': 'Batería',     'icon': '🔋',  'color': const Color(0xFFF57F17)},
-      {'id': 'motor',      'name': 'Motor',       'icon': '⚙️',  'color': AppColors.greenDark},
-      {'id': 'frenos',     'name': 'Frenos',      'icon': '🛑',  'color': const Color(0xFFC62828)},
-      {'id': 'remolque',   'name': 'Remolque',    'icon': '🚛',  'color': AppColors.darkSlate},
-      {'id': 'diagnostico','name': 'Diagnóstico', 'icon': '🔍',  'color': AppColors.greenMedium},
+      {'id': 'llantas',    'name': 'Llantas',    'icon': FontAwesomeIcons.carBurst,  'color': const Color(0xFF1565C0)},
+      {'id': 'bateria',    'name': 'Batería',     'icon': FontAwesomeIcons.carBattery,  'color': const Color(0xFFF57F17)},
+      {'id': 'motor',      'name': 'Motor',       'icon': FontAwesomeIcons.gear,  'color': AppColors.greenDark},
+      {'id': 'frenos',     'name': 'Frenos',      'icon': FontAwesomeIcons.circleExclamation,  'color': const Color(0xFFC62828)},
+      {'id': 'remolque',   'name': 'Remolque',    'icon': FontAwesomeIcons.truckFront,  'color': AppColors.darkSlate},
+      {'id': 'diagnostico','name': 'Diagnóstico', 'icon': FontAwesomeIcons.magnifyingGlassChart,  'color': AppColors.greenMedium},
     ];
 
     return GridView.builder(
@@ -326,8 +327,7 @@ class _ServicesGrid extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
-                    child: Text(svc['icon'] as String,
-                        style: const TextStyle(fontSize: 24)),
+                    child: Icon(svc['icon'] as IconData, size: 24, color: color),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -353,9 +353,9 @@ class _ServicesGrid extends StatelessWidget {
 // ── Mecánicos mock ────────────────────────────────────────────────────────────
 class _MechanicCards extends StatelessWidget {
   final List<Map<String, dynamic>> _mechanics = const [
-    {'name': 'Carlos Rojas',   'specialty': 'Motor · Frenos',   'city': 'Santa Cruz', 'rating': 4.9, 'jobs': 142, 'icon': '⚙️', 'available': true},
-    {'name': 'Pedro Mamani',   'specialty': 'Llantas · Batería', 'city': 'La Paz',    'rating': 4.8, 'jobs': 98,  'icon': '🛞', 'available': true},
-    {'name': 'Raúl Torrez',    'specialty': 'Diagnóstico',       'city': 'Cochabamba', 'rating': 4.7, 'jobs': 67,  'icon': '🔍', 'available': false},
+    {'name': 'Carlos Rojas',   'specialty': 'Motor · Frenos',   'city': 'Santa Cruz', 'rating': 4.9, 'jobs': 142, 'icon': FontAwesomeIcons.gear, 'available': true},
+    {'name': 'Pedro Mamani',   'specialty': 'Llantas · Batería', 'city': 'La Paz',    'rating': 4.8, 'jobs': 98,  'icon': FontAwesomeIcons.carBurst, 'available': true},
+    {'name': 'Raúl Torrez',    'specialty': 'Diagnóstico',       'city': 'Cochabamba', 'rating': 4.7, 'jobs': 67,  'icon': FontAwesomeIcons.magnifyingGlassChart, 'available': false},
   ];
 
   @override
@@ -396,8 +396,8 @@ class _MechanicCards extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Center(
-                        child: Text(m['icon'] as String,
-                            style: const TextStyle(fontSize: 22)),
+                        child: Icon(m['icon'] as IconData,
+                            size: 20, color: AppColors.greenPrimary),
                       ),
                     ),
                     const Spacer(),
@@ -505,11 +505,11 @@ class _HowItWorks extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          _HowStep(step: '1', icon: '📍', title: 'Tu ubicación',
+          _HowStep(step: '1', icon: FontAwesomeIcons.locationDot, title: 'Tu ubicación',
               subtitle: 'Compartimos tu GPS con el mecánico más cercano'),
-          _HowStep(step: '2', icon: '🔧', title: 'Mecánico en camino',
+          _HowStep(step: '2', icon: FontAwesomeIcons.wrench, title: 'Mecánico en camino',
               subtitle: 'Sigue el recorrido de tu mecánico en tiempo real'),
-          _HowStep(step: '3', icon: '✅', title: 'Servicio completado',
+          _HowStep(step: '3', icon: FontAwesomeIcons.circleCheck, title: 'Servicio completado',
               subtitle: 'Pago acordado y califica al mecánico'),
         ],
       ),
@@ -518,7 +518,8 @@ class _HowItWorks extends StatelessWidget {
 }
 
 class _HowStep extends StatelessWidget {
-  final String step, icon, title, subtitle;
+  final String step, title, subtitle;
+  final IconData icon;
   const _HowStep({
     required this.step, required this.icon,
     required this.title, required this.subtitle,
@@ -555,10 +556,16 @@ class _HowStep extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$icon  $title',
-                    style: const TextStyle(
-                      fontFamily: 'Poppins', fontSize: 14,
-                      fontWeight: FontWeight.w600, color: AppColors.charcoal)),
+                Row(
+                  children: [
+                    Icon(icon, size: 14, color: AppColors.charcoal),
+                    const SizedBox(width: 6),
+                    Text(title,
+                        style: const TextStyle(
+                          fontFamily: 'Poppins', fontSize: 14,
+                          fontWeight: FontWeight.w600, color: AppColors.charcoal)),
+                  ],
+                ),
                 Text(subtitle,
                     style: const TextStyle(
                       fontFamily: 'Poppins', fontSize: 12,
